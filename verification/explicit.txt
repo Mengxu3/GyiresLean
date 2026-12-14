@@ -1,0 +1,66 @@
+Gyires.Cert.arithmetic350 : check D point Finset.univ = true
+Gyires.Cert.C_bounds :
+  106 < Gyires.ratio (Gyires.realPer C) Finset.univ ∧ Gyires.ratio (Gyires.realPer C) Finset.univ < 107
+Gyires.Cert.H_entry (i j : Fin 350) :
+  H i j =
+    122150 * (asC (point i) * star (asC (point j)) + 10 ^ 16) +
+      if i = j then ↑(Complex.normSq (asC (point i))) + 10 ^ 16 else 0
+Gyires.Cert.H_positive : H.PosDef
+Gyires.Cert.H_principals (S : Finset (Fin 350)) : 0 < Gyires.realPer H S ∧ Gyires.principal H S = ↑(Gyires.realPer H S)
+Gyires.Cert.counterexample350 :
+  H.PosDef ∧
+    106 / 3 < Gyires.ratio (Gyires.realPer H) Finset.univ ∧
+      ¬Gyires.Convex Finset.univ (Gyires.realPer H) ∧
+        Gyires.normalized true Finset.univ (Gyires.realPer H) 350 <
+          Gyires.normalized true Finset.univ (Gyires.realPer H) 349
+Gyires.Cert.fails_21_31 :
+  ∃ A,
+    A.IsHermitian ∧
+      A.PosDef ∧
+        (∀ (S : Finset (Fin 350)), 0 < Gyires.realPer A S ∧ Gyires.principal A S = ↑(Gyires.realPer A S)) ∧
+          Gyires.realPer A Finset.univ ^ 349 < ∏ i, Gyires.realPer A (Finset.univ.erase i) ∧
+            Gyires.normalized true Finset.univ (Gyires.realPer A) 350 <
+              Gyires.normalized true Finset.univ (Gyires.realPer A) 349
+'Gyires.Cert.conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Cert.table_size' does not depend on any axioms
+'Gyires.Cert.H_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Cert.H_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Cert.H_principals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Cert.arithmetic350' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Gyires.Cert.C_bounds' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Gyires.Cert.counterexample350' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Gyires.Cert.fails_21_31' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Gyires.Cert.all_orders {n : ℕ} (hn : 350 ≤ n) :
+  ∃ M,
+    M.IsHermitian ∧
+      M.PosDef ∧
+        (∀ (i : Fin n), M i i = 1) ∧
+          (∀ (S : Finset (Fin n)), 0 < Gyires.realPer M S ∧ Gyires.principal M S = ↑(Gyires.realPer M S)) ∧
+            106 / 3 < Gyires.ratio (Gyires.realPer M) Finset.univ ∧
+              ¬Gyires.Convex Finset.univ (Gyires.realPer M) ∧
+                Gyires.normalized true Finset.univ (Gyires.realPer M) n <
+                  Gyires.normalized true Finset.univ (Gyires.realPer M) (n - 1)
+Gyires.Cert.appendix_B :
+  ∃ M, M.IsHermitian ∧ M.PosDef ∧ (∀ (i : Fin 16384), M i i = 1) ∧ 1 < Gyires.ratio (Gyires.realPer M) Finset.univ
+'Gyires.Cert.all_orders' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Gyires.Cert.appendix_B' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]

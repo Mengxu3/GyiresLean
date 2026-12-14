@@ -1,0 +1,35 @@
+name: Lean verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean and retrieve Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Verify all theorems, statements, axioms and integer certificate
+        shell: bash
+        run: |
+          set -o pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          sh verify.sh 2>&1 | tee ci-verification.log
+      - name: Save verification log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-log
+          path: ci-verification.log
+          if-no-files-found: ignore

@@ -1,0 +1,7 @@
+.lake/
+*.olean
+*.ilean
+.DS_Store
+__pycache__/
+audit-local.txt
+ci-verification.log

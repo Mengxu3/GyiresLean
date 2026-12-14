@@ -1,0 +1,11 @@
+Named theorem/lemma declarations checked against Lean: 362
+Using at most propext, Classical.choice and Quot.sound: 356
+Also using Lean.ofReduceBool and Lean.trustCompiler: 6
+Gyires.Cert.C_bounds
+Gyires.Cert.all_orders
+Gyires.Cert.appendix_B
+Gyires.Cert.arithmetic350
+Gyires.Cert.counterexample350
+Gyires.Cert.fails_21_31
+Source check: no sorry, admit, axiom or unsafe declarations. One native_decide site.
+All named declarations accounted for. No unexpected axiom dependencies.

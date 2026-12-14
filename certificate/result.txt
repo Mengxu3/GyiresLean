@@ -1,0 +1,8 @@
+Lean array agrees with all 350 TSV rows.
+All rows match the supplied LaTeX table.
+LaTeX SHA256 096ef10231fafcda2374004140b891f3427b90c20a9c047537250461ee3be2fe
+pairs.tsv SHA256 968cb5802742f17017526f55769c239c7fdffebcc2b2655a1ae1dfe1e850eb71
+indices 350 bits(P) 21072 bits(product q) 7353986
+verified: 106 P^349 < product q < 107 P^349
+floor(10^12 product q / P^349) = 106284140108341
+All divisions, constant terms, bit lengths and inequalities checked with integers.

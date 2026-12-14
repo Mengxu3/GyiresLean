@@ -1,0 +1,192 @@
+@upper_iff_super : ∀ {α : Type u_1} [inst : DecidableEq α] {U : Finset α} {a : System α} {b : Bool},
+  Positive U a → (Upper b U a ↔ localSuper U (g b a))
+@lower_iff_weak : ∀ {α : Type u_1} [inst : DecidableEq α] {U : Finset α} {a : System α} {b : Bool},
+  Positive U a → (Lower b U a ↔ localWeak U (g b a))
+@intersections : ∀ {α : Type u_1} [inst : DecidableEq α] {U : Finset α} {k : ℕ} {Ω : Type u_2}
+  [inst_1 : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (E : α → Set Ω),
+  0 < prob μ E U →
+    1 ≤ k →
+      k < U.card →
+        Weak (flags U k) (Y (Real.log ∘ prob μ E)) (X (Real.log ∘ prob μ E)) ∧
+          normalized false U (prob μ E) (k + 1) ≤ normalized false U (prob μ E) k
+@intersections_equality : ∀ {α : Type u_1} {U : Finset α} {Ω : Type u_2} [inst : MeasurableSpace Ω]
+  (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (E : α → Set Ω),
+  (∀ i ∈ U, MeasurableSet (E i)) →
+    U.Nonempty →
+      0 < prob μ E U →
+        ((∀ (k : ℕ), 1 ≤ k → k ≤ U.card → normalized false U (prob μ E) k = prob μ E U) ↔
+          ∀ i ∈ U, μ.real (E i \ meetEvents E U) = 0)
+@tp2_reduction : ∀ {α : Type u_1} [inst : LinearOrder α] {A : Matrix α α ℝ} {U : Finset α},
+  BorderEstimate α →
+    (∀ (j k : α), 0 < A j k) →
+      TPtwo A →
+        (∀ S ⊆ U, 2 ≤ S.card → deletion (principal A) S < principal A S ^ (S.card - 1)) ∧
+          ∀ (k : ℕ), 1 ≤ k → k < U.card → normalized true U (principal A) k < normalized true U (principal A) (k + 1)
+@rank_one_convex : ∀ {α : Type u_1} [inst : DecidableEq α] {U : Finset α} {d : α → ℝ},
+  (∀ (i : α), 0 ≤ d i) → ∀ (u : α → ℂ), Gyires.Convex U (realPer (perturbed d u))
+@Words.deletion_ratio : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype β] [inst_1 : DecidableEq α] {T : Finset α}
+  {i : α} (u : α → β → ℂ),
+  (∀ (i : α), Words.dot (u i) (u i) = 1) →
+    i ∈ T →
+      1 / ↑T.card ≤ realPer (Words.gram u) (T.erase i) / realPer (Words.gram u) T ∧
+        realPer (Words.gram u) (T.erase i) / realPer (Words.gram u) T ≤ 1
+@Cert.conclusion : ∀ {α : Type u_1} [inst : LinearOrder α] {d : ℤ},
+  0 < d →
+    ∀ (a : α → Cert.G) (S : Finset α),
+      2 ≤ S.card →
+        Cert.check d a S = true →
+          have m := S.card * (S.card - 1);
+          have f := realPer (target (Cert.asC ∘ a) ↑d ↑m);
+          106 / 3 < ratio f S ∧ ¬Gyires.Convex S f ∧ normalized true S f S.card < normalized true S f (S.card - 1)
+'Gyires.weak_iff_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.super_iff_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.upper_iff_super' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.lower_iff_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Upper.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Lower.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Upper.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Lower.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.strict_propagation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Falls.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Rises.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.intersections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.intersections_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.sums_and_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.harmonic_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.twin_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.product_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.entries_convex_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.entries_concave_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.entries_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.entries_majorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.insertion_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.insertion_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.tp2_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.perturbed_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.rank_one_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.rank_one_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Words.gram_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Words.gram_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Words.deletion_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.binary_permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.gram2_permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.diagonal_scaling_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.correlation_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.order350_pd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.target_principals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.last_step_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.fails_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.counter_of_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Cert.poly_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Cert.intEnergy_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Cert.check_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Cert.conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gyires.Spectral.spectral_majorization.{u_1} {α : Type u_1} [DecidableEq α] {A : Matrix α α ℂ} (h : A.IsHermitian)
+  (U : Finset α) (k : ℕ) {φ : ℝ → ℝ} (hc : ConvexOn ℝ Set.univ φ) :
+  ↑(U.card - k) * ∑ S ∈ Finset.powersetCard k U, Spectral.spectrum h φ S ≤
+    ↑k * ∑ T ∈ Finset.powersetCard (k + 1) U, Spectral.spectrum h φ T
+Gyires.Spectral.local_det.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] {A : Matrix α α ℂ} (h : A.PosDef)
+  (T : Finset α) (ht : 2 ≤ T.card) :
+  Spectral.detR A T ^ (T.card - 1) ≤ deletion (Spectral.detR A) T ∧
+    (Spectral.detR A T ^ (T.card - 1) = deletion (Spectral.detR A) T ↔ Spectral.DiagOn A T)
+Gyires.Spectral.szasz.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] {A : Matrix α α ℂ} {k : ℕ} {U : Finset α}
+  (h : A.PosDef) (hk : 1 ≤ k) (hn : k < U.card) :
+  normalized true U (Spectral.detR A) (k + 1) ≤ normalized true U (Spectral.detR A) k ∧
+    (normalized true U (Spectral.detR A) (k + 1) = normalized true U (Spectral.detR A) k ↔ Spectral.DiagOn A U)
+Gyires.Minors.monotone_stable.{u_1} {α : Type u_1} [LinearOrder α] {R C : Finset α} {A : α → α → ℝ}
+  (hs : R.card = C.card) (hm : Minors.desc A R C) : Minors.stable A R C
+Gyires.HB.Pair.interlaces {f g : Polynomial ℝ} (h : HB.Pair f g) : HB.Interlaces f g
+Gyires.HB.Pair.counts {f g : Polynomial ℝ} (h : HB.Pair f g) (t : ℝ) :
+  have φ := fun a => if t < a then 1 else 0;
+  (Multiset.map φ f.roots).sum - (Multiset.map φ g.roots).sum ∈ Set.Icc 0 1
+Gyires.HB.Pair.derivative_bound {f g : Polynomial ℝ} (h : HB.Pair f g) (hf : HB.Nonpositive f) (hg : HB.Nonpositive g)
+  {x : ℝ} (hx : 0 < x) : 0 ≤ HB.logD f x - HB.logD g x ∧ HB.logD f x - HB.logD g x ≤ 1 / x
+Gyires.HB.common_interlacer {g f₁ f₂ : Polynomial ℝ} (h₁ : HB.Pair f₁ g) (h₂ : HB.Pair f₂ g) (hf₁ : HB.Nonpositive f₁)
+  (hf₂ : HB.Nonpositive f₂) (hg : HB.Nonpositive g) {x : ℝ} (hx : 0 < x) : HB.logD f₁ x - HB.logD f₂ x ≤ 1 / x
+Gyires.Minors.deletion_cost.{u_1} {α : Type u_1} [LinearOrder α] {A : α → α → ℝ} {R C : Finset α} (h : Minors.Box A R C)
+  {S T : Finset α} (hr : S ⊆ R) (hc : T ⊆ C) (hs : S.card = T.card) :
+  Minors.score A R C ≤ Minors.score A S T + 2 * (↑R.card - ↑S.card)
+Gyires.Minors.cross_block.{u_1} {α : Type u_1} [DecidableEq α] {L R : Finset α} {A : α → α → ℝ}
+  (hp : ∀ (i j : α), 0 < A i j) (hd : Disjoint L R) (hl : Minors.pays A L) (hr : Minors.pays A R)
+  (he : ∀ a ∈ L, ∀ b ∈ R, A a b ≤ 1) (hf : ∀ a ∈ R, ∀ b ∈ L, A a b ≤ 1) :
+  (Minors.score A L L + Minors.score A R R) / 2 ≤ Minors.score A (L ∪ R) (L ∪ R)
+Gyires.border_estimate.{u_1} {α : Type u_1} [LinearOrder α] : BorderEstimate α
+Gyires.ordered_insertion.{u_1} {α : Type u_1} [LinearOrder α] {A : Matrix α α ℝ} {T : Finset α}
+  (ha : ∀ (i j : α), 0 < A i j) (ht : TPtwo A) : OrderedInsertion (principal A) T
+Gyires.tp2_strict.{u_1} {α : Type u_1} [LinearOrder α] {A : Matrix α α ℝ} {U : Finset α} (ha : ∀ (i j : α), 0 < A i j)
+  (ht : TPtwo A) :
+  (∀ S ⊆ U, 2 ≤ S.card → deletion (principal A) S < principal A S ^ (S.card - 1)) ∧
+    ∀ (k : ℕ), 1 ≤ k → k < U.card → normalized true U (principal A) k < normalized true U (principal A) (k + 1)
+Gyires.conjectures_22_32.{u_1} {α : Type u_1} [LinearOrder α] {A : Matrix α α ℝ} {U : Finset α}
+  (h : TotallyPositive A) :
+  (∀ S ⊆ U, 2 ≤ S.card → deletion (principal A) S < principal A S ^ (S.card - 1)) ∧
+    ∀ (k : ℕ), 1 ≤ k → k < U.card → normalized true U (principal A) k < normalized true U (principal A) (k + 1)
+Gyires.Fock.gram_fock.{u_1, u_2} {β : Type u_1} [Fintype β] [DecidableEq β] {α : Type u_2} [DecidableEq α]
+  (u : α → β → ℂ) (S : Finset α) : principal (Words.gram u) S = ↑(Fock.norm2 (∏ i ∈ S, Fock.form (u i)))
+Gyires.Fock.fock_energy.{u_1} {β : Type u_1} [Fintype β] [DecidableEq β] (v : β → ℂ) (hv : Words.dot v v = 1)
+  (q : MvPolynomial β ℂ) :
+  Fock.norm2 q ≤ Fock.norm2 (Fock.form v * q) ∧
+    ∀ (m : ℕ), q.IsHomogeneous m → Fock.norm2 (Fock.form v * q) ≤ (↑m + 1) * Fock.norm2 q
+Gyires.target_embed.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] [Fintype α] [Fintype β]
+  [Nonempty α] (e : α ↪ β) (a : α → ℂ) {D m : ℝ} (hd : 0 < D) (hm : 0 < m) :
+  ∃ M, M.PosDef ∧ (∀ (i : β), M i i = 1) ∧ ratio (realPer M) Finset.univ = ratio (realPer (target a D m)) Finset.univ
+Gyires.Analytic.of_marked_identity.{u_1, u_2} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {S : Ω → ℝ} {Ξ : Type u_2} [MeasurableSpace Ξ] {ν : MeasureTheory.Measure Ξ}
+  [MeasureTheory.IsProbabilityMeasure ν] {n : ℕ} (hn : n = 16384) {γ : ℝ} (hg : 0 ≤ γ)
+  (M : Ξ → Matrix (Fin n) (Fin n) ℂ) (hp : ∀ (a : Ξ), (M a).PosSemidef) (hd : ∀ (a : Ξ) (i : Fin n), M a i i = 1)
+  (hi : MeasureTheory.Integrable (fun a => Real.log (ratio (realPer (M a)) Finset.univ)) ν) (hs : ∀ (a : Ω), 0 < S a)
+  (hm : Measurable S) (hl : MeasureTheory.Integrable (fun a => Real.log (S a)) μ) (hLaw : Analytic.DominatesMax μ S n)
+  {T : Ω → ℝ} (ht : ∀ (a : Ω), 0 < T a) (hti : MeasureTheory.Integrable T μ)
+  (htl : MeasureTheory.Integrable (fun a => Real.log (T a)) μ) (htm : ∫ (a : Ω), T a ∂μ = ↑n + 1)
+  (hIdentity :
+    ∫ (a : Ξ), Real.log (ratio (realPer (M a)) Finset.univ) ∂ν =
+      Real.log ↑n.factorial - ↑n + γ - (↑n - 1) * ∫ (a : Ω), Real.log (T a) ∂μ + ↑n * ∫ (a : Ω), Real.log (S a) ∂μ) :
+  ∃ A, A.PosDef ∧ (∀ (i : Fin n), A i i = 1) ∧ 1 < ratio (realPer A) Finset.univ
+'Gyires.Spectral.spectral_majorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Spectral.szasz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Minors.monotone_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.HB.Pair.interlaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.HB.Pair.derivative_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.HB.common_interlacer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Minors.deletion_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Minors.cross_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.border_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.ordered_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.tp2_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.conjectures_22_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Fock.fock_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Fock.gram_fock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.target_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Analytic.of_marked_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gyires.Analytic.spacing_cdf.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {X : ℕ → Ω → ℝ} (hm : ∀ (i : ℕ), Measurable (X i))
+  (hi : ProbabilityTheory.iIndepFun X μ) (n : ℕ)
+  (hl : ∀ i < n, MeasureTheory.Measure.map (X i) μ = ProbabilityTheory.expMeasure 1) (t : ℝ) :
+  μ.real {a | ∑ i ∈ Finset.range n, X i a / (↑i + 1) ≤ t} = if 0 ≤ t then (1 - Real.exp (-t)) ^ n else 0
+Gyires.Analytic.law_of_spacings.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {X : ℕ → Ω → ℝ} (hm : ∀ (i : ℕ), Measurable (X i))
+  (hi : ProbabilityTheory.iIndepFun X μ) {n : ℕ}
+  (hl : ∀ i < n, MeasureTheory.Measure.map (X i) μ = ProbabilityTheory.expMeasure 1) {S : Ω → ℝ}
+  (hS : ∀ᵐ (a : Ω) ∂μ, ∑ i ∈ Finset.range n, X i a / (↑i + 1) ≤ S a) : Analytic.DominatesMax μ S n
+Gyires.Analytic.of_marked_model.{u_1, u_2, u_3} {Ω : Type u_1} {Ξ : Type u_2} {Z : Type u_3} [MeasurableSpace Ω]
+  [MeasurableSpace Ξ] [MeasurableSpace Z] {μ : MeasureTheory.Measure Ω} {ν : MeasureTheory.Measure Ξ}
+  {σ : MeasureTheory.Measure Z} [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.IsProbabilityMeasure ν]
+  [MeasureTheory.IsProbabilityMeasure σ] {n : ℕ} (hn : n = 16384) {γ : ℝ} (hg : 0 ≤ γ)
+  (M : Ξ → Matrix (Fin n) (Fin n) ℂ) (hp : ∀ (a : Ξ), (M a).PosSemidef) (hd : ∀ (a : Ξ) (i : Fin n), M a i i = 1)
+  (F : Ξ → Z → ℝ) (hF : MeasureTheory.Integrable (Function.uncurry F) (ν.prod σ)) {C T₀ : Ξ → ℝ}
+  (hc : ∀ (a : Ξ), 0 < C a) (ht₀ : ∀ (a : Ξ), 0 < T₀ a) (hC : ∀ᵐ (a : Ξ) ∂ν, Real.log (C a) = ↑n + ∫ (z : Z), F a z ∂σ)
+  (hf : ∀ᵐ (z : Z) ∂σ, ∫ (a : Ξ), F a z ∂ν = -γ)
+  (hP : ∀ᵐ (a : Ξ) ∂ν, realPer (M a) Finset.univ = ↑n.factorial * T₀ a / C a) {S T : Ω → ℝ} (hs : ∀ (a : Ω), 0 < S a)
+  (hm : Measurable S) (hl : MeasureTheory.Integrable (fun a => Real.log (S a)) μ) (ht : ∀ (a : Ω), 0 < T a)
+  (hti : MeasureTheory.Integrable T μ) (htl : MeasureTheory.Integrable (fun a => Real.log (T a)) μ)
+  (htm : ∫ (a : Ω), T a ∂μ = ↑n + 1) (h₀ : MeasureTheory.Integrable (fun a => Real.log (T₀ a)) ν)
+  (he : ∫ (a : Ξ), Real.log (T₀ a) ∂ν = ∫ (a : Ω), Real.log (T a) ∂μ) {X : ℕ → Ω → ℝ} (hX : ∀ (i : ℕ), Measurable (X i))
+  (hi : ProbabilityTheory.iIndepFun X μ)
+  (hL : ∀ i < n, MeasureTheory.Measure.map (X i) μ = ProbabilityTheory.expMeasure 1)
+  (hS : ∀ᵐ (a : Ω) ∂μ, ∑ i ∈ Finset.range n, X i a / (↑i + 1) ≤ S a)
+  (hmi : MeasureTheory.Integrable (fun a => Analytic.marks (M a)) ν)
+  (hKR : ∫ (a : Ξ), Analytic.marks (M a) ∂ν = ↑n * ∫ (a : Ω), Real.log (S a / T a) ∂μ) :
+  ∃ A, A.PosDef ∧ (∀ (i : Fin n), A i i = 1) ∧ 1 < ratio (realPer A) Finset.univ
+'Gyires.Analytic.spacing_cdf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Analytic.law_of_spacings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Analytic.of_marked_model' depends on axioms: [propext, Classical.choice, Quot.sound]

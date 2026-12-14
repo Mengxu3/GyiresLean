@@ -1,0 +1,70 @@
+def Gyires.Minors.stable.{u_1} : {α : Type u_1} → [LinearOrder α] → (α → α → ℝ) → Finset α → Finset α → Prop :=
+fun {α} [LinearOrder α] A R C => ∀ (z : α → ℂ), (∀ j ∈ C, 0 < (z j).im) → Minors.per (Minors.shiftC A z) R C ≠ 0
+def Gyires.TotallyPositive.{u_1} : {α : Type u_1} → [LinearOrder α] → Matrix α α ℝ → Prop :=
+fun {α} [LinearOrder α] A => ∀ (k : ℕ) (r c : Fin k → α), StrictMono r → StrictMono c → 0 < (A.submatrix r c).det
+def Gyires.BorderEstimate.{u_2} : (α : Type u_2) → [LinearOrder α] → Prop :=
+fun α [LinearOrder α] =>
+  ∀ (B : Matrix α α ℝ) (T : Finset α),
+    ∀ i ∈ T,
+      2 ≤ T.card →
+        (∀ (j k : α), 0 < B j k) →
+          BlockConditions B i →
+            (leftInc (principal B) T i + rightInc (principal B) T i) / 2 ≤ principal B T / principal B (T.erase i)
+Gyires.Minors.monotone_stable.{u_1} {α : Type u_1} [LinearOrder α] {R C : Finset α} {A : α → α → ℝ}
+  (hs : R.card = C.card) (hm : Minors.desc A R C) : Minors.stable A R C
+Gyires.Minors.deletion_cost.{u_1} {α : Type u_1} [LinearOrder α] {A : α → α → ℝ} {R C : Finset α} (h : Minors.Box A R C)
+  {S T : Finset α} (hr : S ⊆ R) (hc : T ⊆ C) (hs : S.card = T.card) :
+  Minors.score A R C ≤ Minors.score A S T + 2 * (↑R.card - ↑S.card)
+Gyires.Minors.cross_block.{u_1} {α : Type u_1} [DecidableEq α] {L R : Finset α} {A : α → α → ℝ}
+  (hp : ∀ (i j : α), 0 < A i j) (hd : Disjoint L R) (hl : Minors.pays A L) (hr : Minors.pays A R)
+  (he : ∀ a ∈ L, ∀ b ∈ R, A a b ≤ 1) (hf : ∀ a ∈ R, ∀ b ∈ L, A a b ≤ 1) :
+  (Minors.score A L L + Minors.score A R R) / 2 ≤ Minors.score A (L ∪ R) (L ∪ R)
+Gyires.border_estimate.{u_1} {α : Type u_1} [LinearOrder α] : BorderEstimate α
+Gyires.ordered_insertion.{u_1} {α : Type u_1} [LinearOrder α] {A : Matrix α α ℝ} {T : Finset α}
+  (ha : ∀ (i j : α), 0 < A i j) (ht : TPtwo A) : OrderedInsertion (principal A) T
+Gyires.tp2_strict.{u_1} {α : Type u_1} [LinearOrder α] {A : Matrix α α ℝ} {U : Finset α} (ha : ∀ (i j : α), 0 < A i j)
+  (ht : TPtwo A) :
+  (∀ S ⊆ U, 2 ≤ S.card → deletion (principal A) S < principal A S ^ (S.card - 1)) ∧
+    ∀ (k : ℕ), 1 ≤ k → k < U.card → normalized true U (principal A) k < normalized true U (principal A) (k + 1)
+Gyires.conjectures_22_32.{u_1} {α : Type u_1} [LinearOrder α] {A : Matrix α α ℝ} {U : Finset α}
+  (h : TotallyPositive A) :
+  (∀ S ⊆ U, 2 ≤ S.card → deletion (principal A) S < principal A S ^ (S.card - 1)) ∧
+    ∀ (k : ℕ), 1 ≤ k → k < U.card → normalized true U (principal A) k < normalized true U (principal A) (k + 1)
+'Gyires.Minors.monotone_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Minors.deletion_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.Minors.cross_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.border_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.ordered_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.tp2_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.conjectures_22_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Gyires.HB.Stable : Polynomial ℝ → Polynomial ℝ → Prop :=
+fun f g => ∀ (z : ℂ), 0 < z.im → ∀ (y : ℂ), 0 < y.im → Polynomial.eval z (HB.up f) + y * Polynomial.eval z (HB.up g) ≠ 0
+structure Gyires.HB.Pair (f g : Polynomial ℝ) : Prop
+number of parameters: 2
+fields:
+  Gyires.HB.Pair.nf : f ≠ 0
+  Gyires.HB.Pair.ng : g ≠ 0
+  Gyires.HB.Pair.degree : f.natDegree = g.natDegree + 1
+  Gyires.HB.Pair.stable : HB.Stable f g
+constructor:
+  Gyires.HB.Pair.mk {f g : Polynomial ℝ} (nf : f ≠ 0) (ng : g ≠ 0) (degree : f.natDegree = g.natDegree + 1)
+    (stable : HB.Stable f g) : HB.Pair f g
+def Gyires.HB.Interlaces : Polynomial ℝ → Polynomial ℝ → Prop :=
+fun f g =>
+  Polynomial.Splits (RingHom.id ℝ) f ∧
+    Polynomial.Splits (RingHom.id ℝ) g ∧
+      ∀ (φ : ℝ → ℝ) (l u : ℝ),
+        (∀ a ∈ f.roots, l ≤ φ a ∧ φ a ≤ u) →
+          (∀ a ∈ f.roots, ∀ b ∈ g.roots, a ≤ b → φ a ≤ φ b) →
+            (∀ b ∈ g.roots, ∀ a ∈ f.roots, b ≤ a → φ b ≤ φ a) →
+              (Multiset.map φ f.roots).sum - (Multiset.map φ g.roots).sum ∈ Set.Icc l u
+Gyires.HB.Pair.counts {f g : Polynomial ℝ} (h : HB.Pair f g) (t : ℝ) :
+  have φ := fun a => if t < a then 1 else 0;
+  (Multiset.map φ f.roots).sum - (Multiset.map φ g.roots).sum ∈ Set.Icc 0 1
+Gyires.HB.Pair.derivative_bound {f g : Polynomial ℝ} (h : HB.Pair f g) (hf : HB.Nonpositive f) (hg : HB.Nonpositive g)
+  {x : ℝ} (hx : 0 < x) : 0 ≤ HB.logD f x - HB.logD g x ∧ HB.logD f x - HB.logD g x ≤ 1 / x
+Gyires.HB.common_interlacer {g f₁ f₂ : Polynomial ℝ} (h₁ : HB.Pair f₁ g) (h₂ : HB.Pair f₂ g) (hf₁ : HB.Nonpositive f₁)
+  (hf₂ : HB.Nonpositive f₂) (hg : HB.Nonpositive g) {x : ℝ} (hx : 0 < x) : HB.logD f₁ x - HB.logD f₂ x ≤ 1 / x
+'Gyires.HB.Pair.interlaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.HB.Pair.derivative_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gyires.HB.common_interlacer' depends on axioms: [propext, Classical.choice, Quot.sound]
