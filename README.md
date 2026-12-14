@@ -31,89 +31,114 @@ $$
 
 This condition implies $M_k\le M_{k+1}$ by multiplying the local inequalities over the $(k+1)$-element subsets. These are inequalities for permanents analogous to the classical Szász inequalities for determinants, with the direction reversed.
 
-## The four Gyires conjectures
+## The four Gyires conjectures (1989)
 
-| Conjecture | Matrix class | Assertion | Resolution |
+Gyires asked whether principal permanents satisfy two types of inequalities: a local inequality comparing a principal submatrix with all of its one-index deletions, and a global inequality comparing the normalized products of principal permanents at successive orders.
+
+There are two matrix classes in his conjectures:
+
+- **Hermitian positive-definite:** a complex matrix satisfying $A=A^*$ and $x^*Ax>0$ for every nonzero complex vector $x$.
+- **Totally positive:** a real matrix for which every square minor, with row and column indices taken in increasing order, has strictly positive determinant.
+
+In the following table, $p(S)$, $P_k$ and $M_k$ are as defined above, and $m$ denotes the cardinality of $S$.
+
+| Conjecture | Hypothesis on $A$ | Original assertion | Resolution |
 | --- | --- | --- | --- |
-| 2.1 | Hermitian positive-definite | Local convexity | Disproved |
-| 2.2 | Totally positive | Local convexity | Proved and strengthened |
-| 3.1 | Hermitian positive-definite | Monotonicity of normalized products | Disproved |
-| 3.2 | Totally positive | Monotonicity of normalized products | Proved and strengthened |
+| 2.1 | Hermitian positive-definite | $\prod_{i\in S}p(S\setminus\{i\})\le p(S)^{m-1}$ for every $S$ with $m\ge2$ | **False** |
+| 2.2 | Totally positive | $\prod_{i\in S}p(S\setminus\{i\})\le p(S)^{m-1}$ for every $S$ with $m\ge2$ | **True; stronger theorem** |
+| 3.1 | Hermitian positive-definite | $M_1\le M_2\le\cdots\le M_n$, with equality throughout iff $A$ is diagonal | **False** |
+| 3.2 | Totally positive | The sequence $M_1,M_2,\ldots,M_n$ is increasing | **True; stronger theorem** |
 
-### Conjecture 2.1 — Disproved
+### Conjecture 2.1 — False
 
-Gyires conjectured that every Hermitian positive-definite matrix is convex with respect to the permanent, that is,
+**Original conjecture.** Every Hermitian positive-definite matrix $A$ is convex with respect to the permanent: for every principal index set $S$ of cardinality $m\ge2$,
 
 $$
-\prod_{i\in S}\mathrm{per}(A[S\setminus\{i\}])\le \mathrm{per}(A[S])^{|S|-1}
+\prod_{i\in S}\mathrm{per}(A[S\setminus\{i\}])\le \mathrm{per}(A[S])^{m-1}.
 $$
 
-for every $S\subseteq[n]$ with $|S|\ge2$.
-
-An explicit $350\times350$ Hermitian positive-definite matrix satisfies the strict reverse inequality for $S=[350]$:
+**Our result.** There exists an explicit $350\times350$ Hermitian positive-definite matrix $A$ for which the inequality is reversed on the full index set:
 
 $$
 \prod_{i=1}^{350}\mathrm{per}(A[[350]\setminus\{i\}])>\mathrm{per}(A)^{349}.
 $$
 
-Lean: [`Gyires.Cert.fails_21_31`](Gyires/Statement.lean), [`Gyires.Cert.counterexample350`](Gyires/Native.lean).
+In fact, the certified ratio of the left-hand side to the right-hand side exceeds $106/3$. Thus positive definiteness does not imply Gyires convexity, even for correlation matrices.
 
-### Conjecture 2.2 — Proved and strengthened
+Lean: [Gyires.Cert.fails_21_31](Gyires/Statement.lean), [Gyires.Cert.counterexample350](Gyires/Native.lean), [Gyires.Cert.all_orders](Gyires/Larger.lean).
 
-Gyires conjectured the same local convexity inequality for every totally positive real matrix (all minors strictly positive).
+### Conjecture 2.2 — True, under weaker hypotheses
 
-In fact, it suffices that $A$ has positive entries and nonnegative ordered $2\times2$ minors, i.e.,
-
-$$
-a_{ik}a_{j\ell}-a_{i\ell}a_{jk}\ge0\qquad (i<j,\ k<\ell).
-$$
-
-For every such positive $TP_2$ matrix, the inequality is strict:
+**Original conjecture.** Every totally positive matrix $A$ is convex with respect to the permanent:
 
 $$
-\prod_{i\in S}\mathrm{per}(A[S\setminus\{i\}])<\mathrm{per}(A[S])^{|S|-1}
-\qquad (|S|\ge2).
+\prod_{i\in S}\mathrm{per}(A[S\setminus\{i\}])\le \mathrm{per}(A[S])^{m-1}
+\qquad (m\ge2).
 $$
 
-Lean: [`Gyires.tp2_strict`](Gyires/Conjectures.lean), [`Gyires.conjectures_22_32`](Gyires/Conjectures.lean).
-
-### Conjecture 3.1 — Disproved
-
-Gyires conjectured that for every Hermitian positive-definite matrix,
+**Our theorem.** It suffices to assume that all entries of $A$ are positive and that every ordered two-by-two minor is nonnegative:
 
 $$
-M_1\le M_2\le\cdots\le M_n,
+a_{ik}a_{j\ell}\ge a_{i\ell}a_{jk}\qquad (i<j,\ k<\ell).
 $$
 
-with equality throughout if and only if the matrix is diagonal.
+We call such matrices positive $TP_2$ matrices. Under these weaker assumptions, for every $S$ of cardinality $m\ge2$,
 
-The same order-350 counterexample violates the final inequality:
+$$
+\prod_{i\in S}\mathrm{per}(A[S\setminus\{i\}])<\mathrm{per}(A[S])^{m-1}.
+$$
+
+No positivity assumption on minors of order three or higher is needed. Moreover, equality in this local inequality is impossible for these matrices when $m\ge2$.
+
+Lean: [Gyires.tp2_strict](Gyires/Conjectures.lean), [Gyires.conjectures_22_32](Gyires/Conjectures.lean).
+
+### Conjecture 3.1 — False
+
+**Original conjecture.** For every Hermitian positive-definite matrix $A$ of order $n\ge2$, the normalized products of principal permanents satisfy
+
+$$
+P_1\le P_2^{1/(n-1)}\le\cdots\le P_k^{1/\binom{n-1}{k-1}}\le\cdots\le P_n,
+$$
+
+where $P_1=\prod_{i=1}^n a_{ii}$ and $P_n=\mathrm{per}(A)$. Equality throughout was conjectured to hold if and only if $A$ is diagonal.
+
+**Our result.** The same explicit order-350 matrix from Conjecture 2.1 violates the last inequality:
 
 $$
 P_{349}^{1/349}>P_{350}=\mathrm{per}(A).
 $$
 
-Thus the proposed monotonicity fails.
+Indeed, $P_{349}$ is exactly the product of the 350 principal permanents obtained by deleting one index. The conjectured final comparison is equivalent to the local convexity inequality on the full index set, so one counterexample disproves both conjectures.
 
-Lean: [`Gyires.Cert.fails_21_31`](Gyires/Statement.lean).
+Lean: [Gyires.Cert.fails_21_31](Gyires/Statement.lean).
 
-### Conjecture 3.2 — Proved and strengthened
+### Conjecture 3.2 — True, under weaker hypotheses
 
-Gyires conjectured that the sequence $(M_k)_{k=1}^n$ is increasing for every totally positive matrix.
-
-For every positive $TP_2$ matrix of order $n\ge2$, we obtain the stronger strict inequalities
+**Original conjecture.** For every totally positive matrix $A$, the sequence
 
 $$
-P_k^{n-k}<P_{k+1}^{k}\qquad (1\le k<n),
+\left(P_k^{1/\binom{n-1}{k-1}}\right)_{k=1}^{n}
 $$
 
-or equivalently,
+is increasing.
+
+**Our theorem.** For every positive $TP_2$ matrix of order $n\ge2$, the normalized products are strictly increasing:
 
 $$
-M_1<M_2<\cdots<M_n.
+P_1<P_2^{1/(n-1)}<\cdots<P_k^{1/\binom{n-1}{k-1}}<\cdots<P_n.
 $$
 
-Lean: [`Gyires.tp2_strict`](Gyires/Conjectures.lean), [`Gyires.conjectures_22_32`](Gyires/Conjectures.lean).
+Equivalently, for every $1\le k<n$,
+
+$$
+P_k^{n-k}<P_{k+1}^{k}.
+$$
+
+To see the connection with Conjecture 2.2, multiply the strict local inequalities over all principal index sets of size $k+1$. Each $k$-element set occurs exactly $n-k$ times on the left, while each right-hand factor has exponent $k$. This gives the displayed power inequality and hence strict monotonicity.
+
+Lean: [Gyires.tp2_strict](Gyires/Conjectures.lean), [Gyires.conjectures_22_32](Gyires/Conjectures.lean).
+
+**In summary:** the local and global inequalities both hold strictly for positive $TP_2$ matrices, and both fail for Hermitian positive-definite matrices in every order at least 350.
 
 ## Counterexamples in every order at least 350
 
