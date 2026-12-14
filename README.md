@@ -1,6 +1,10 @@
 # Majorization and Gyires' conjectures on permanents
 
-Lean 4 formalization of results in the manuscript by Hristo Sendov and Mengxu Yuan. Version 0.2.0 includes the conclusions for **all four Gyires conjectures**. The [Chinese guide](GUIDE_zh.md) maps the manuscript to the code and describes where proofs differ.
+**Hristo Sendov and Mengxu Yuan**
+
+Western University, Canada
+
+Lean 4 formalization of results on Gyires' conjectures on permanents. Version 0.2.0 includes the conclusions for **all four Gyires conjectures**.
 
 ## Start with the statements
 
