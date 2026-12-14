@@ -13,7 +13,7 @@ This repository contains the Lean 4 formalization of results on Gyires' four con
 For an $n\times n$ matrix $A$ and $S\subseteq[n]=\{1,\ldots,n\}$, write $A[S]$ for its principal submatrix and define
 
 $$
-\operatorname{per}(A)=\sum_{\pi\in\mathfrak S_n}\prod_{i=1}^{n}a_{i,\pi(i)},\qquad p(S)=\operatorname{per}(A[S]),\qquad p(\varnothing)=1.
+\mathrm{per}(A)=\sum_{\pi\in\mathfrak S_n}\prod_{i=1}^{n}a_{i,\pi(i)},\qquad p(S)=\mathrm{per}(A[S]),\qquad p(\varnothing)=1.
 $$
 
 For $1\le k\le n$, set
@@ -45,7 +45,7 @@ This condition implies $M_k\le M_{k+1}$ by multiplying the local inequalities ov
 Gyires conjectured that every Hermitian positive-definite matrix is convex with respect to the permanent, that is,
 
 $$
-\prod_{i\in S}\operatorname{per}(A[S\setminus\{i\}])\le \operatorname{per}(A[S])^{|S|-1}
+\prod_{i\in S}\mathrm{per}(A[S\setminus\{i\}])\le \mathrm{per}(A[S])^{|S|-1}
 $$
 
 for every $S\subseteq[n]$ with $|S|\ge2$.
@@ -53,7 +53,7 @@ for every $S\subseteq[n]$ with $|S|\ge2$.
 An explicit $350\times350$ Hermitian positive-definite matrix satisfies the strict reverse inequality for $S=[350]$:
 
 $$
-\prod_{i=1}^{350}\operatorname{per}(A[[350]\setminus\{i\}])>\operatorname{per}(A)^{349}.
+\prod_{i=1}^{350}\mathrm{per}(A[[350]\setminus\{i\}])>\mathrm{per}(A)^{349}.
 $$
 
 Lean: [`Gyires.Cert.fails_21_31`](Gyires/Statement.lean), [`Gyires.Cert.counterexample350`](Gyires/Native.lean).
@@ -71,7 +71,7 @@ $$
 For every such positive $TP_2$ matrix, the inequality is strict:
 
 $$
-\prod_{i\in S}\operatorname{per}(A[S\setminus\{i\}])<\operatorname{per}(A[S])^{|S|-1}
+\prod_{i\in S}\mathrm{per}(A[S\setminus\{i\}])<\mathrm{per}(A[S])^{|S|-1}
 \qquad (|S|\ge2).
 $$
 
@@ -90,7 +90,7 @@ with equality throughout if and only if the matrix is diagonal.
 The same order-350 counterexample violates the final inequality:
 
 $$
-P_{349}^{1/349}>P_{350}=\operatorname{per}(A).
+P_{349}^{1/349}>P_{350}=\mathrm{per}(A).
 $$
 
 Thus the proposed monotonicity fails.
@@ -120,7 +120,7 @@ Lean: [`Gyires.tp2_strict`](Gyires/Conjectures.lean), [`Gyires.conjectures_22_32
 Define the ratio
 
 $$
-R(A)=\frac{\prod_{i=1}^{n}\operatorname{per}(A[[n]\setminus\{i\}])}{\operatorname{per}(A)^{n-1}}.
+R(A)=\frac{\prod_{i=1}^{n}\mathrm{per}(A[[n]\setminus\{i\}])}{\mathrm{per}(A)^{n-1}}.
 $$
 
 For every $n\ge350$, there exists an $n\times n$ Hermitian positive-definite correlation matrix $A$ (so $a_{ii}=1$) with
