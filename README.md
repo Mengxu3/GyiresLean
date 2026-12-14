@@ -10,7 +10,7 @@ This repository contains the Lean 4 formalization of results on Gyires' four con
 
 ## Notation
 
-Let $A=(a_{ij})$ be an $n\times n$ matrix, where $n\ge2$. For $S\subseteq[n]=\{1,\ldots,n\}$, let $A[S]$ denote the principal submatrix indexed by $S$. The permanent is
+Let $A=(a_{ij})$ be an $n\times n$ matrix, where $n\ge2$. For $S\subseteq[n]=\lbrace 1,\ldots,n\rbrace $, let $A[S]$ denote the principal submatrix indexed by $S$. The permanent is
 
 $$
 \mathrm{per}(A)=\sum_{\pi\in\mathfrak S_n}\prod_{i=1}^{n}a_{i,\pi(i)}.
@@ -33,13 +33,13 @@ A totally positive matrix is a real matrix whose minors are all strictly positiv
 **Conjecture.** Every positive-definite Hermitian matrix $A$ is convex with respect to the permanent; that is, for every $S\subseteq[n]$ with $|S|\ge2$,
 
 $$
-\prod_{i\in S}\mathrm{per}(A[S\setminus\{i\}])\le\bigl(\mathrm{per}(A[S])\bigr)^{|S|-1}.
+\prod_{i\in S}\mathrm{per}(A[S\setminus\lbrace i\rbrace ])\le(\mathrm{per}(A[S]))^{|S|-1}.
 $$
 
 **Our result.** We construct an explicit $350\times350$ positive-definite Hermitian matrix $A$ such that
 
 $$
-\prod_{i=1}^{350}\mathrm{per}(A[[350]\setminus\{i\}])>\bigl(\mathrm{per}(A)\bigr)^{349}.
+\prod_{i=1}^{350}\mathrm{per}(A[[350]\setminus\lbrace i\rbrace ])>(\mathrm{per}(A))^{349}.
 $$
 
 The certified ratio of the left-hand side to the right-hand side exceeds $106/3$.
@@ -51,7 +51,7 @@ Lean: [Gyires.Cert.fails_21_31](Gyires/Statement.lean), [Gyires.Cert.counterexam
 **Conjecture.** Every totally positive matrix $A$ is convex with respect to the permanent; that is, for every $S\subseteq[n]$ with $|S|\ge2$,
 
 $$
-\prod_{i\in S}\mathrm{per}(A[S\setminus\{i\}])\le\bigl(\mathrm{per}(A[S])\bigr)^{|S|-1}.
+\prod_{i\in S}\mathrm{per}(A[S\setminus\lbrace i\rbrace ])\le(\mathrm{per}(A[S]))^{|S|-1}.
 $$
 
 **Our theorem.** It suffices that $A$ have positive entries and nonnegative $2\times2$ minors:
@@ -63,7 +63,7 @@ $$
 For every such positive $TP_2$ matrix, the inequality is strict:
 
 $$
-\prod_{i\in S}\mathrm{per}(A[S\setminus\{i\}])<\bigl(\mathrm{per}(A[S])\bigr)^{|S|-1}
+\prod_{i\in S}\mathrm{per}(A[S\setminus\lbrace i\rbrace ])<(\mathrm{per}(A[S]))^{|S|-1}
 \qquad (|S|\ge2).
 $$
 
@@ -96,7 +96,7 @@ Lean: [Gyires.Cert.fails_21_31](Gyires/Statement.lean).
 **Conjecture.** If $A$ is a totally positive matrix, then the sequence
 
 $$
-\left\{P_k^{1/\binom{n-1}{k-1}}\right\}_{k=1}^n
+(P_k^{1/\binom{n-1}{k-1}})_{k=1}^n
 $$
 
 is increasing.
@@ -122,7 +122,7 @@ Lean: [Gyires.tp2_strict](Gyires/Conjectures.lean), [Gyires.conjectures_22_32](G
 Define the ratio
 
 $$
-R(A)=\frac{\prod_{i=1}^{n}\mathrm{per}(A[[n]\setminus\{i\}])}{\mathrm{per}(A)^{n-1}}.
+R(A)=\frac{\prod_{i=1}^{n}\mathrm{per}(A[[n]\setminus\lbrace i\rbrace ])}{\mathrm{per}(A)^{n-1}}.
 $$
 
 For every $n\ge350$, there exists an $n\times n$ Hermitian positive-definite correlation matrix $A$ (so $a_{ii}=1$) with
