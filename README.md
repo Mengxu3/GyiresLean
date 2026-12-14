@@ -1,5 +1,7 @@
 # Majorization and Gyires' conjectures on permanents
 
+[![Lean 4 Verification](https://github.com/Mengxu3/GyiresLean/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/Mengxu3/GyiresLean/actions/workflows/lean.yml)
+
 **Hristo Sendov and Mengxu Yuan**
 
 Western University, Canada
