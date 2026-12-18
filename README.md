@@ -9,10 +9,10 @@ This repository formalizes the resolution of Gyires’ four conjectures on perma
 
 | Conjecture | Matrix class | Claim | Result |
 | --- | --- | --- | --- |
-| 2.1 | Hermitian positive-definite | Local convexity | Disproved |
-| 2.2 | Totally positive | Local convexity | Proved and strengthened |
-| 3.1 | Hermitian positive-definite | Level monotonicity | Disproved |
-| 3.2 | Totally positive | Level monotonicity | Proved and strengthened |
+| 2.1 | Hermitian positive-definite | Convexity with respect to the permanent | Disproved |
+| 2.2 | Totally positive | Convexity with respect to the permanent | Proved and strengthened |
+| 3.1 | Hermitian positive-definite | Monotonicity of normalized products of principal permanents | Disproved |
+| 3.2 | Totally positive | Monotonicity of normalized products of principal permanents | Proved and strengthened |
 
 ## The two inequalities
 
@@ -23,7 +23,7 @@ Let $A=(a_{ij})$ be an $n\times n$ matrix with $n\ge 2$. Write $[n]=\lbrace 1,\l
 \sum_{\pi\in\mathfrak{S}_n}\prod_{i=1}^n a_{i,\pi(i)}.
 ```
 
-### Local convexity (Conjectures 2.1 and 2.2)
+### Convexity with respect to the permanent (Conjectures 2.1 and 2.2)
 
 Write $p(S)=\mathrm{per}(A[S])$. Gyires calls $A$ convex with respect to the permanent if every $S\subseteq[n]$ with $|S|\ge 2$ satisfies
 
@@ -31,7 +31,7 @@ Write $p(S)=\mathrm{per}(A[S])$. Gyires calls $A$ convex with respect to the per
 \prod_{i\in S}p(S\setminus\lbrace i\rbrace)\le p(S)^{|S|-1}.
 ```
 
-### Level monotonicity (Conjectures 3.1 and 3.2)
+### Monotonicity of normalized products of principal permanents (Conjectures 3.1 and 3.2)
 
 For $1\le k\le n$, define the product of the principal permanents of order $k$ and its normalized value by
 
@@ -58,13 +58,13 @@ a_{ik}a_{j\ell}-a_{i\ell}a_{jk}\ge 0
 \qquad (i\lt j,\ k\lt\ell).
 ```
 
-**Strict local convexity.** Under this condition, for every $S\subseteq[n]$ with $|S|\ge 2$,
+**Conjecture 2.2.** Under this condition, the inequality is strict for every $S\subseteq[n]$ with $|S|\ge 2$,
 
 ```math
 \prod_{i\in S}p(S\setminus\lbrace i\rbrace)\lt p(S)^{|S|-1}.
 ```
 
-**Strict level monotonicity.** Multiply this inequality over all subsets of size $k+1$. Each subset of size $k$ occurs on the left once for each of the $n-k$ ways to add an index. Thus, for $1\le k\lt n$,
+**Conjecture 3.2.** To prove that the sequence $Q_1,\ldots,Q_n$ is strictly increasing, multiply this inequality over all subsets of size $k+1$. Each subset of size $k$ occurs on the left once for each of the $n-k$ ways to add an index. Thus, for $1\le k\lt n$,
 
 ```math
 P_k^{n-k}\lt P_{k+1}^{k}
@@ -84,7 +84,7 @@ R(A)=\frac{\prod_{i=1}^{n}p([n]\setminus\lbrace i\rbrace)}
 =\left(\frac{Q_{n-1}}{Q_n}\right)^{n-1}.
 ```
 
-The bound $R(A)\le 1$ expresses both local convexity for $S=[n]$ and the last comparison in the normalized chain. Our explicit matrix of order 350 satisfies
+The bound $R(A)\le 1$ is equivalent both to the inequality in Conjecture 2.1 for $S=[n]$ and to the final inequality in Conjecture 3.1. Our explicit matrix of order 350 satisfies
 
 ```math
 R(A)\gt\frac{106}{3}\gt 1.
