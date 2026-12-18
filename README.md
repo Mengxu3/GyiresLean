@@ -19,13 +19,13 @@ This repository formalizes the resolution of Gyires’ four conjectures on perma
 Let $A=(a_{ij})$ be an $n\times n$ matrix with $n\ge 2$. Write $[n]=\lbrace 1,\ldots,n\rbrace$ and let $A[S]$ be the principal submatrix indexed by $S\subseteq[n]$. The permanent is
 
 ```math
-\operatorname{per}(A)=
+\mathrm{per}(A)=
 \sum_{\pi\in\mathfrak{S}_n}\prod_{i=1}^n a_{i,\pi(i)}.
 ```
 
 ### Local convexity (Conjectures 2.1 and 2.2)
 
-Write $p(S)=\operatorname{per}(A[S])$. Gyires calls $A$ convex with respect to the permanent if every $S\subseteq[n]$ with $|S|\ge 2$ satisfies
+Write $p(S)=\mathrm{per}(A[S])$. Gyires calls $A$ convex with respect to the permanent if every $S\subseteq[n]$ with $|S|\ge 2$ satisfies
 
 ```math
 \prod_{i\in S}p(S\setminus\lbrace i\rbrace)\le p(S)^{|S|-1}.
@@ -44,7 +44,7 @@ Q_k=P_k^{1/\binom{n-1}{k-1}}.
 The conjectured chain is
 
 ```math
-\prod_{i=1}^n a_{ii}=Q_1\le Q_2\le\cdots\le Q_n=\operatorname{per}(A).
+\prod_{i=1}^n a_{ii}=Q_1\le Q_2\le\cdots\le Q_n=\mathrm{per}(A).
 ```
 
 Conjecture 3.1 also asserts that equality holds throughout exactly when $A$ is diagonal.
@@ -79,7 +79,7 @@ A Hermitian positive-definite matrix satisfies $A=A^{\ast}$ and $x^{\ast}Ax\gt 0
 
 ```math
 R(A)=\frac{\prod_{i=1}^{n}p([n]\setminus\lbrace i\rbrace)}
-{\operatorname{per}(A)^{n-1}}
+{\mathrm{per}(A)^{n-1}}
 =\frac{P_{n-1}}{P_n^{n-1}}
 =\left(\frac{Q_{n-1}}{Q_n}\right)^{n-1}.
 ```
@@ -90,7 +90,7 @@ The bound $R(A)\le 1$ expresses both local convexity for $S=[n]$ and the last co
 R(A)\gt\frac{106}{3}\gt 1.
 ```
 
-In particular, $P_{349}^{1/349}\gt\operatorname{per}(A)$.
+In particular, $P_{349}^{1/349}\gt\mathrm{per}(A)$.
 
 **Every order $n\ge 350$.** Adjoining an identity block preserves the ratio. Each new index contributes one factor of the original permanent to the numerator, matching the extra power in the denominator. Positive diagonal scaling $A\mapsto DAD$ also preserves the ratio because each diagonal factor occurs with exponent $2(n-1)$ on both sides. Choosing $d_{ii}=a_{ii}^{-1/2}$ gives a Hermitian positive-definite correlation matrix with the same certified bound.
 
@@ -148,14 +148,3 @@ The [v0.2.0 audit](verification/summary.txt) covers 362 named theorems and lemma
 [Bridge.lean](Gyires/Bridge.lean) proves the recurrence correct for arbitrary input. The native computation checks the Boolean certificate for the 350 rows in [Data.lean](Gyires/Data.lean).
 
 The [Python checker](certificate/verify.py) uses only the standard library. It computes each deletion by exact Gaussian-integer division of the full product. Lean recomputes the product of the remaining factors for each deletion. See the [certificate transcript](certificate/result.txt). An optional manuscript path lets the checker compare the data with the LaTeX longtable.
-
-## Proof scope
-
-The Lean development sometimes uses alternative proofs. The manuscript is optional for the build.
-
-- **Introduction and Sections 2–4.** The introduction covers Hermitian spectral comparison via convex test functions and the Szász determinant inequality with its equality criterion. Sections 2–4 develop the system, majorization results and applications.
-- **Section 5.** The positive results use stable column shifts, a boundary derivative of a quotient, deletion costs and block expansion. The proof establishes `BorderEstimate`, with separate proofs of interlacing and the logarithmic derivative bounds. See the [Section 5 audit](verification/five.txt) and §3 of Brändén, Haglund, Visontai and Wagner, [Proof of the monotone column permanent conjecture](https://arxiv.org/abs/1010.2565).
-- **Sections 6–7.** Section 6 develops a factorial recurrence. Section 7 uses finite sums and the coefficient inner product on multivariate polynomials. [Fock.lean](Gyires/Fock.lean) proves a lower bound for arbitrary polynomials and an upper bound for homogeneous polynomials, then relates products of linear forms to Gram permanents.
-- **Section 8.** An exact integer certificate establishes the counterexample. [Larger.lean](Gyires/Larger.lean) extends it to larger orders.
-
-[Analytic.lean](Gyires/Analytic.lean), [Spacings.lean](Gyires/Spacings.lean) and [Marked.lean](Gyires/Marked.lean) contain auxiliary results from an earlier probabilistic argument. That argument is only partially formalized and `Gyires.Analytic.of_marked_model` retains model hypotheses. All four conjectures and the deterministic extension to larger orders are independent of these auxiliary results.
